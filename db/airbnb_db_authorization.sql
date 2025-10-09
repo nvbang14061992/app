@@ -252,6 +252,7 @@ VALUES
 ('Sửa đặt phòng', '/api/dat-phong/:id', 'PATCH', 'booking'),
 ('Xóa đặt phòng', '/api/dat-phong/:id', 'DELETE', 'booking'),
 
+
 ('Tạo bình luận', '/api/binh-luan', 'POST', 'comment'),
 ('Xem cả luận', '/api/binh-luan', 'GET', 'comment'),
 ('Sửa bình luận', '/api/binh-luan/:id', 'PATCH', 'comment'),

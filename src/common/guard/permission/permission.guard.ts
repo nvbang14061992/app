@@ -29,7 +29,6 @@ export class PermissionGuard extends AuthGuard('permission') {
     // Pass through for public api
     if (isSkipPermission) return true;
 
-    console.log('CAN Active');
     return super.canActivate(context);
   }
 

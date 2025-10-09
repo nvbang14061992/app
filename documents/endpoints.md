@@ -72,7 +72,20 @@ POST api/auth/signup
 }
 ```
 
+### Role
+
+> [!NOTE]
+> The application allow 3 roles for accessing protected resources thus please be aware of the current uesr role to avoid unexpected behavior
+
+- Admin role Id: 1
+- User (guest) role Id: 2 (default after sign up)
+- Host (room owner) role Id: 3
+
 ## 1.2 Login
+
+### Role
+
+`any role`
 
 ### endpoint
 
@@ -125,6 +138,10 @@ pm.globals.set('refreshToken', data.data.refreshToken);
 
 ## 1.3 Refesh token
 
+### Role
+
+`any role`
+
 ### endpoint
 
 ```api
@@ -168,6 +185,10 @@ POST api/auth/refresh-token
 # 2 Room 🏨
 
 ## 2.1 Get all rooms
+
+### Role
+
+`Admin`
 
 ### endpoint
 
@@ -247,6 +268,10 @@ GET api/phong-thue/
 
 ## 2.2 Get all rooms with pagination and filters
 
+### Role
+
+`any role`
+
 ### endpoint
 
 ```api
@@ -292,3 +317,213 @@ GET api/phong-thue/
 ```
 
 _<span style="color: blue;">"page", "pageSize", "totalItem", "totalPage"</span>_ are parameters for align pagination on front-end site.
+
+## 2.3 Get all rooms with given location
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/phong-thue/lay-phong-theo-vi-tri
+```
+
+### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| ma_vi_tri | (int) location id | 2 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all rooms with specified location successfully!",
+    "data": [
+        {
+            "id": 3,
+            "ten_phong": "Biệt thự Đà Lạt",
+            "chu_so_huu": 5,
+            "khach": 6,
+            "phong_ngu": 3,
+            "giuong": 3,
+            "phong_tam": 2,
+            "mo_ta": "Biệt thự có vườn và view rừng thông",
+            "gia_tien": 1500000,
+            "may_giat": true,
+            "ban_ui": true,
+            "tivi": true,
+            "dieu_hoa": true,
+            "wifi": true,
+            "bep": true,
+            "do_xe": true,
+            "ho_boi": true,
+            "ma_vi_tri": 2
+        },
+        ...
+    ]
+}
+```
+
+## 2.4 Get one room
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/phong-thue/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of the room | 6 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get one room successfully!",
+  "data": {
+    "id": 6,
+    "ten_phong": "Bungalow Phú Quốc",
+    "chu_so_huu": 5,
+    "khach": 3,
+    "phong_ngu": 1,
+    "giuong": 2,
+    "phong_tam": 1,
+    "mo_ta": "Bungalow riêng tư trong resort",
+    "gia_tien": 1200000,
+    "may_giat": false,
+    "ban_ui": true,
+    "tivi": true,
+    "dieu_hoa": true,
+    "wifi": true,
+    "bep": false,
+    "do_xe": true,
+    "ho_boi": true,
+    "ma_vi_tri": 3
+  }
+}
+```
+
+## 2.5 Update one room
+
+### Role
+
+`Admin` and `host`
+
+### endpoint
+
+```api
+PATCH api/phong-thue/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of the room | 6 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "khach": 5
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get one room successfully!",
+  "data": {
+    "id": 6,
+    "ten_phong": "Bungalow Phú Quốc",
+    "chu_so_huu": 5,
+    "khach": 5,
+    ...
+  }
+}
+```
+
+## 2.6 Create new room
+
+### Role
+
+`Host`
+
+### endpoint
+
+```api
+PATCH api/phong-thue/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of the room | 6 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "khach": 5
+}
+```
+
+### response
+
+```json
+
+```

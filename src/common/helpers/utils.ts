@@ -81,7 +81,9 @@ export async function getItemsPagination<T>(
     ...paginationParams.filters,
     ...specificFilters,
   };
-  const viTriPromise = modelAccessor.findMany({
+
+  console.log(completeFilters);
+  const itemPromise = modelAccessor.findMany({
     skip: paginationParams.index,
     take: +paginationParams.pageSize,
 
@@ -94,7 +96,7 @@ export async function getItemsPagination<T>(
   const totalItemsPromise = modelAccessor.count();
 
   const [items, totalItems] = await Promise.all([
-    viTriPromise,
+    itemPromise,
     totalItemsPromise,
   ]);
 

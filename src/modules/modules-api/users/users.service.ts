@@ -109,7 +109,7 @@ export class UsersService {
 
     const data = await getItemsPagination<Users>(
       query,
-      this.prisma.viTri,
+      this.prisma.users,
       softDeleteFilter,
     );
 

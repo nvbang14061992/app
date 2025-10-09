@@ -291,7 +291,9 @@ VALUES
 ('Xem hình phòng', '/api/hinh-anh-phong-thue/', 'GET', 'room-image'),
 ('Xem hình phòng theo mã hình ảnh phòng', '/api/hinh-anh-phong-thue/:id', 'GET', 'room-image'),
 ('Xem hình phòng theo ma phong', '/api/hinh-anh-phong-thue/:maPhong', 'GET', 'room-image'),
-('Xóa hình ảnh phòng', '/api/hinh-anh-phong-thue/:id', 'DELETE', 'room-image');
+('Xóa hình ảnh phòng', '/api/hinh-anh-phong-thue/:id', 'DELETE', 'room-image'),
+
+('Xem profile người dùng', '/api/nguoi-dung/get-info', 'GET', 'users');
 
 -- User (vai trò 2)
 INSERT INTO PhanQuyen (ma_vai_tro, ma_quyen)
@@ -324,11 +326,15 @@ VALUES
 (2, 39),   -- Xem hình phòng theo mã hình ảnh phòng
 (2, 40);   -- Xem hình phòng theo ma phong
 
+(2, 42);   -- Xem profile người dùng
+
 -- Host (vai trò 3)
 INSERT INTO PhanQuyen (ma_vai_tro, ma_quyen)
 VALUES
 (3, 3),  -- xem đặt phòng theo mã đặt phòng
 (3, 4),  -- xem đặt phòng theo mã người dùng
+
+(3, 11),  -- Xem bình luận theo phòng
 
 (3, 12),  -- Tạo phòng
 (3, 14),  -- Xem một phòng
@@ -353,6 +359,8 @@ VALUES
 (3, 39),   -- Xem hình phòng theo mã hình ảnh phòng
 (3, 40),   -- Xem hình phòng theo ma phong
 (3, 41);   -- Xóa hình ảnh phòng
+
+(3, 42);   -- Xem profile người dùng
 
 -- Admin (vai trò 1)
 INSERT INTO PhanQuyen (ma_vai_tro, ma_quyen)

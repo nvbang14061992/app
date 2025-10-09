@@ -111,3 +111,7 @@ npm run prisma
 # 2. API description 📜
 
 Please visit the [API document](./documents/endpoints.md)
+
+# 3. Open Api - swagger
+
+Please visit the page: `localhost:3069/api-docs`

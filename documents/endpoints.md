@@ -493,12 +493,12 @@ PATCH api/phong-thue/:id
 
 ### Role
 
-`Host`
+`Admin` and `host`
 
 ### endpoint
 
 ```api
-PATCH api/phong-thue/:id
+POST api/phong-thue/
 ```
 
 ### Parameters
@@ -526,4 +526,594 @@ PATCH api/phong-thue/:id
 
 ```json
 
+```
+
+# 3 Comment 📜
+
+## 3.1 Get all comments
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/binh-luan/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all comments successfully",
+    "data": [
+        {
+            "id": 1,
+            "ma_phong": 1,
+            "ma_nguoi_binh_luan": 1,
+            "noi_dung": "Phòng sạch sẽ, vị trí thuận tiện.",
+            "sao_binh_luan": 5,
+            "createdAt": "2025-10-02T09:46:26.000Z",
+            "updatedAt": "2025-10-02T09:46:26.000Z"
+        },
+        ...
+    ]
+}
+```
+
+## 3.2 Get all comments with given room
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+GET api/binh-luan/lay-binh-luan-theo-phong/:MaPhong
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| MaPhong | (int) id of a room | 5 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get comments successfully",
+  "data": [
+    {
+      "id": 3,
+      "ma_phong": 5,
+      "ma_nguoi_binh_luan": 3,
+      "noi_dung": "Resort tuyệt đẹp, nhân viên thân thiện.",
+      "sao_binh_luan": 5,
+      "createdAt": "2025-10-02T09:46:26.000Z",
+      "updatedAt": "2025-10-02T09:46:26.000Z"
+    }
+  ]
+}
+```
+
+## 3.3 Create a comment
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+GET api/binh-luan/lay-binh-luan-theo-phong/:MaPhong
+```
+
+### Parameters
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ma_phong": 1,
+  "noi_dung": "Phong nay that dep",
+  "sao_binh_luan": 1
+}
+```
+
+### response
+
+```json
+
+```
+
+## 3.4 Update a comment
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+GET api/binh-luan/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a comment | 4 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ma_phong": 1,
+  "noi_dung": "Phong nay that dep qua",
+  "sao_binh_luan": 1
+}
+```
+
+### response
+
+```json
+{
+  "message": "Not existed comment!!!",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+## 3.5 Delete a comment
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+GET api/binh-luan/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a comment | 4 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+
+```
+
+# 4 User 👥
+
+## 4.1 Get all users
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all users successfully",
+    "data": [
+        {
+            "id": 1,
+            "email": "user1@gmail.com",
+            "ten": "Nguyen Van A",
+            "so_dien_thoai": "0909000001",
+            "ngay_sinh": "1990-01-01",
+            "gioi_tinh": true,
+            "avatar": null,
+            "roleId": 1
+        },
+        ...
+    ]
+}
+```
+
+## 4.2 Get a user info
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/get-info
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get user info successfully",
+  "data": {
+    "id": 4,
+    "email": "user4@gmail.com",
+    "ten": "user4",
+    "so_dien_thoai": "",
+    "ngay_sinh": "",
+    "gioi_tinh": true,
+    "avatar": null,
+    "roleId": 1
+  }
+}
+```
+
+## 4.3 Get a user with user id
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a user | 1 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+
+```
+
+## 4.4 Create a user
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+POST api/nguoi-dung/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "email": "user5@abc.com",
+  "password": "pass123",
+  "name": "Jake Morgan",
+  "phone": "+84911133322",
+  "birthday": "22Seb1986",
+  "gender": true
+}
+```
+
+### response
+
+```json
+
+```
+
+## 4.5 Update user profile
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+PATCH api/nguoi-dung/:id
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "name": "Jake Morgan",
+  "phone": "+84911133322",
+  "birthday": "22Seb1986"
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Edit user's information successfully",
+  "data": {
+    "id": 4,
+    "email": "user4@gmail.com",
+    "ten": "Jake Morgan",
+    "so_dien_thoai": "+84911133322",
+    "ngay_sinh": "22Seb1986",
+    "gioi_tinh": true,
+    "avatar": null,
+    "roleId": 1
+  }
+}
+```
+
+## 4.6 Update any user profile
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+PATCH api/nguoi-dung/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a user | 5 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "name": "Jake Morgan",
+  "phone": "+8491113333",
+  "birthday": "22Seb1986"
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Edit user's information successfully",
+  "data": {
+    "id": 5,
+    "email": "user5@gmail.com",
+    "ten": "Jake Morgan",
+    "so_dien_thoai": "+8491113333",
+    "ngay_sinh": "22Seb1986",
+    "gioi_tinh": true,
+    "avatar": null,
+    "roleId": 3
+  }
+}
+```
+
+## 4.7 Delete any user profile
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+DELETE api/nguoi-dung/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a user | 5 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Delete a user successfully",
+  "data": "This action removes a #5 user"
+}
+```
+
+## 4.8 Get all users with pagination
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/
+```
+
+### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ---------------------------------------- | -------------------------------------- |
+| page | (int) page number (for pagination) | 2 |
+| pageSize | (int) number of items (images) in a page | 2 |
+| filtersStringJson | (json) filter to apply for frontend | {"ten": "u"} |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all users successfully",
+    "data": [
+        {
+            "id": 1,
+            "email": "user1@gmail.com",
+            "ten": "Nguyen Van A",
+            "so_dien_thoai": "0909000001",
+            "ngay_sinh": "1990-01-01",
+            "gioi_tinh": true,
+            "avatar": null,
+            "roleId": 1
+        },
+        ...
+    ]
+}
 ```

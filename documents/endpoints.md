@@ -1099,21 +1099,157 @@ GET api/nguoi-dung/
 
 ```json
 {
-    "status": "success",
-    "statusCode": 200,
-    "message": "Get all users successfully",
-    "data": [
-        {
-            "id": 1,
-            "email": "user1@gmail.com",
-            "ten": "Nguyen Van A",
-            "so_dien_thoai": "0909000001",
-            "ngay_sinh": "1990-01-01",
-            "gioi_tinh": true,
-            "avatar": null,
-            "roleId": 1
-        },
-        ...
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get all users successfully",
+  "data": {
+    "page": 1,
+    "pageSize": 10,
+    "totalItem": 5,
+    "totalPage": 1,
+    "items": [
+      {
+        "id": 1,
+        "email": "user1@gmail.com",
+        "ten": "Nguyen Van A",
+        "so_dien_thoai": "0909000001",
+        "ngay_sinh": "1990-01-01",
+        "gioi_tinh": true,
+        "avatar": null,
+        "roleId": 1
+      }
     ]
+  }
 }
 ```
+
+## 4.9 Get a user given name
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/:TenNguoiDung
+```
+
+### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ---------------------------------------- | -------------------------------------- |
+| TenNguoiDung | (str) a user name | Jake Morgan |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get all users successfully",
+  "data": [
+    {
+      "id": 4,
+      "email": "user4@gmail.com",
+      "ten": "Jake Morgan",
+      "so_dien_thoai": "+84911133322",
+      "ngay_sinh": "22Seb1986",
+      "gioi_tinh": true,
+      "avatar": null,
+      "roleId": 1
+    }
+  ]
+}
+```
+
+## 4.10 Upload user avatar
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/upload-avatar
+```
+
+### Parameters
+
+`None`
+
+### body
+
+`file`
+
+> [!TIP] Use `form-data` for upload file in postman
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Upload user avatar successfully!",
+  "data": {
+    "id": 4,
+    "email": "user4@gmail.com",
+    "ten": "Jake Morgan",
+    "so_dien_thoai": "+84911133322",
+    "ngay_sinh": "22Seb1986",
+    "gioi_tinh": true,
+    "avatar": "public\\userAvatar\\file-1760024893430-963877748.jpg",
+    "roleId": 1
+  }
+}
+```
+
+> [!TIP] Now front-end can access user avatar via the public url
+> for example: `localhost:3069/public\\userAvatar\\file-1760024893430-963877748.jpg`
+
+## 4.11 Register to be a host
+
+### Role
+
+`Guest`
+
+### endpoint
+
+```api
+GET api/nguoi-dung/register-host
+```
+
+### Parameters
+
+`None`
+
+### body
+
+`None`
+
+> [!TIP] Use `form-data` for upload file in postman
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Register to be host successfully.\nYou now can create new location and host rooms from locations, but can not comment on any post!",
+  "data": true
+}
+```
+
+> [!INFO] A guest can become a host if he or she register to this role but his or her permissions will be changed forever

@@ -116,7 +116,7 @@ export class UsersController {
       storage,
     }),
   )
-  @MessageResponse('Upload room images successfully!')
+  @MessageResponse('Upload user avatar successfully!')
   upLoadAvatar(
     @UploadedFile(ImageFileValidationPipe) file: Express.Multer.File,
     @CurrentUser() user: Users,

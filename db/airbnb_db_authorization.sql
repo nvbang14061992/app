@@ -362,10 +362,6 @@ VALUES
 
 (3, 42);   -- Xem profile người dùng
 
--- Admin (vai trò 1)
-INSERT INTO PhanQuyen (ma_vai_tro, ma_quyen)
-SELECT 1, id FROM Quyen;
-
 
 -- Notification service
 

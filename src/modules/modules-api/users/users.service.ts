@@ -132,7 +132,7 @@ export class UsersService {
       throw new BadRequestException('Upload file not found!');
     }
 
-    await this.prisma.users.update({
+    const newUserInfo = await this.prisma.users.update({
       where: {
         id: user.id,
         isDeleted: false,
@@ -151,7 +151,7 @@ export class UsersService {
       }
     }
 
-    return true;
+    return newUserInfo;
   }
 
   async registerHost(user: Users) {

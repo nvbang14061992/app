@@ -1,0 +1,6 @@
+disk
+node_modules
+.dockerignore
+.prettierrc
+generated
+.env

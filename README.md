@@ -1,98 +1,406 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# node51_final_project_airbnb
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+The application for booking rooms in areas.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+# 1. Set up 🧑‍🔧
 
-## Description
+## 1.1 Resource requried 💻
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Docker and mysql image
+- Visual studio code
+- At least 500 MB disk for image storage
 
-## Project setup
+## 1.2 Database info 🧳
 
-```bash
-$ npm install
+### 1.2.1 Technology
+
+- This app uses mysql database containerized in docker image with port `3307:3306`. The port `3307` is recommended, you can change `3307` to other port in property `DATABASE_URL` of the `.env` file.
+- ORM for this app is prisma, please check the dependencies to check the version of that [dependency](package.json)
+
+### 1.2.2 Approach
+
+- Database first is the way this app established, tables are created before app models.
+
+- Tables for this app are created by [db.sql](./db/airbnb_db_authorization.sql)
+
+## 1.3 .env 🪙
+
+```properties
+PORT=3069
+DATABASE_URL=mysql://root:1234@127.0.0.1:3307/db_airbnb
+ACCESS_TOKEN_SECRET=ACCESS_TOKEN_SECRET
+REFRESH_TOKEN_SECRET=REFRESH_TOKEN_SECRET
+ACCESS_TOKEN_EXPIRES=1d
+REFRESH_TOKEN_EXPIRES=1d
+WEBSOCKET_SECRET=WEBSOCKET_SECRET
+DOMAIN_BE=localhost:3069
 ```
 
-## Compile and run the project
+> [!NOTE]
+>
+> - `YourDataBaseName` MUST match the created one in the [db.sql](./db/airbnb_db_authorization.sql)
 
-```bash
-# development
-$ npm run start
+> - `ACCESS_TOKEN_EXPIRED_IN` and `REFRESH_TOKEN_EXPIRED_IN` can be `1m` or `1h`, etc. but `1d` is recommend for testing purpose.
 
-# watch mode
-$ npm run start:dev
+## 1.4. Docker setup 🐳
 
-# production mode
-$ npm run start:prod
+- Mysql image:
+
+```terminal
+docker run --name mysql-image-name -e MYSQL_ROOT_PASSWORD=YourDataBasePassword -d -p 3307:3306 mysql
 ```
 
-## Run tests
+> [!NOTE]
+> Change the password of this command to your expected password, and keep it secret, you don't want to loose it 😊.
+
+There is also the docker compose file and the docker file for build back-end image, you can use that for build the image and running back-end and database as one time starting docker.
+
+## 1.5 BackEnd app 🚀
+
+### 1.5.1 General set up
+
+#### install nodemodules
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm i
+npm i -g @nestjs/cli
 ```
 
-## Deployment
+#### run backend app
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+```terminal
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+> [!NOTE]
+> Protected endpoints need authorization to access data, thus please get accessToken first in auth service.
 
-## Resources
+### 1.5.2 Prisma setup
 
-Check out a few resources that may come in handy when working with NestJS:
+#### init prisma (run once)
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+> [!NOTE]
+> Only run this after setup backend
 
-## Support
+```terminal
+npx prisma init
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+#### pull data from database by prisma
 
-## Stay in touch
+```terminal
+npm run prisma
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+> [!NOTE]
+> Re-run this if you have any change for tables' columns.
 
-## License
+## 1.6 Test (manually)
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- You can use export of postman collection in [Add_export_of_Postman_collection](./tests/api-test/Bang-image-social-media.postman_collection.json) for testing api.
+- This export including some scripts and global variables for avoiding some rework of login, get tokens
+
+## 1.7 More functionalities
+
+### 1.7.1 Notification
+
+[Notification design](./more_functionalities/push-notification/architecture.md)
+
+### 1.7.2 Rate limiting - throttle
+
+# 2. API description 📜
+
+## Check server 👋
+
+#### endpoint
+
+```api
+GET api/
+```
+
+For example: `localhost:3069/api`
+
+#### Parameters
+
+```json
+None
+```
+
+#### header
+
+`None`
+
+#### body
+
+`None`
+
+#### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Welcome to server message!",
+  "data": "Welcome to airbnb clone!"
+}
+```
+
+## 2.1 Authentication
+
+### 2.1.1 Signup
+
+#### endpoint
+
+```api
+POST api/auth/signup
+```
+
+#### Parameters
+
+```json
+{
+  "email": "user5@gmail.com",
+  "password": "pass123",
+  "name": "user 5",
+  "gender": true
+}
+```
+
+#### header
+
+`None`
+
+#### body
+
+`None`
+
+#### response
+
+```json
+{
+  "message": "Email user5@gmail.com already exists",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+### 2.1.2 Login
+
+#### endpoint
+
+```api
+POST api/auth/login
+```
+
+#### Parameters
+
+`None`
+
+#### header
+
+`None`
+
+#### body
+
+```json
+{
+  "email": "user4@gmail.com",
+  "password": "pass123"
+}
+```
+
+#### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Login successfully!!!",
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImlhdCI6MTc2MDAxNzAzOSwiZXhwIjoxNzYwMTAzNDM5fQ.wC0ubpMMUQEGaUvayh7DnpDBEH30rSvTEEktKKEnwUY",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImlhdCI6MTc2MDAxNzAzOSwiZXhwIjoxNzYwMTAzNDM5fQ.ZVLedxI-_02Khc4OCgt2YyyvyOdpGv3of3kdFSPesTc"
+  }
+}
+```
+
+You can use tokens for access protected endpoints.
+
+> [!TIP]
+> For reusing tokens, you can use postman script to asign global variable to access protected endpoints.
+
+```javascript
+const data = pm.response.json();
+
+pm.globals.set('accessToken', data.data.accessToken);
+pm.globals.set('refreshToken', data.data.refreshToken);
+```
+
+### 2.1.3 Refesh token
+
+#### endpoint
+
+```api
+POST api/auth/refresh-token
+```
+
+#### Parameters
+
+`None`
+
+#### header
+
+`None`
+
+#### body
+
+```json
+{
+  "accessToken": "{{accessToken}}",
+  "refreshToken": "{{refreshToken}}"
+}
+```
+
+#### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Refresh tokens successfully!!!",
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImlhdCI6MTc2MDAxNzMwMywiZXhwIjoxNzYwMTAzNzAzfQ.gdX7SYwZ-JjZS3Zi04gi3FYhFvkea3iZyTtwqGrjmMc",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImlhdCI6MTc2MDAxNzMwMywiZXhwIjoxNzYwMTAzNzAzfQ.hQC-klepxYaDkKmzpmdkcF3IGdHCUChQ6ONYEPeAA6Q"
+  }
+}
+```
+
+> [!TIP]
+> You can use the global variables from tokens to reuse them in the body of the refresh token endpoint.
+
+## 2.2 Room
+
+### 2.2.1 Get all rooms
+
+#### endpoint
+
+```api
+GET api/phong-thue/
+```
+
+#### Parameters
+
+`None`
+
+#### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+#### body
+
+`None`
+
+#### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all rooms successfully!",
+    "data": [
+        {
+            "id": 1,
+            "ten_phong": "Căn hộ HCM 1",
+            "chu_so_huu": 5,
+            "khach": 2,
+            "phong_ngu": 1,
+            "giuong": 1,
+            "phong_tam": 1,
+            "mo_ta": "Căn hộ tiện nghi trung tâm HCM",
+            "gia_tien": 600000,
+            "may_giat": true,
+            "ban_ui": true,
+            "tivi": true,
+            "dieu_hoa": true,
+            "wifi": true,
+            "bep": true,
+            "do_xe": false,
+            "ho_boi": false,
+            "ma_vi_tri": 1
+        },
+        {
+            "id": 2,
+            "ten_phong": "Căn hộ HCM 2",
+            "chu_so_huu": 5,
+            "khach": 4,
+            "phong_ngu": 2,
+            "giuong": 2,
+            "phong_tam": 1,
+            "mo_ta": "Căn hộ rộng rãi, gần chợ Bến Thành",
+            "gia_tien": 900000,
+            "may_giat": true,
+            "ban_ui": true,
+            "tivi": true,
+            "dieu_hoa": true,
+            "wifi": true,
+            "bep": true,
+            "do_xe": true,
+            "ho_boi": false,
+            "ma_vi_tri": 1
+        },
+        ...
+    ]
+}
+```
+
+> [!TIP]
+> You will get "Permission denied" response from backend. This is due to the fact that the system is applied the permission - role implement. For accessing protected resources, you can workaround by manually change the role of logged-in user to 1 via table plus application. Then comback to other endpoints to check the role functionalities later.
+
+### 2.2.2 Get all rooms with pagination and filters
+
+#### endpoint
+
+```api
+GET api/phong-thue/
+```
+
+#### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ---------------------------------------- | -------------------------------------- |
+| page | (int) page number (for pagination) | 2 |
+| pageSize | (int) number of items (images) in a page | 4 |
+| filtersStringJson | (json) filter to apply for frontend | {"ten_phong": "1"} |
+
+#### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+#### body
+
+`None`
+
+#### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get all rooms with pagination successfully!",
+  "data": {
+    "page": 2,
+    "pageSize": 2,
+    "totalItem": 6,
+    "totalPage": 3,
+    "items": [
+      ...
+    ]
+  }
+}
+```
+
+_<span style="color: blue;">"page", "pageSize", "totalItem", "totalPage"</span>_ are parameters for align pagination on front-end site.

@@ -1190,6 +1190,12 @@ GET api/nguoi-dung/upload-avatar
 
 `None`
 
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
 ### body
 
 `file`
@@ -1235,11 +1241,15 @@ GET api/nguoi-dung/register-host
 
 `None`
 
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
 ### body
 
 `None`
-
-> [!TIP] Use `form-data` for upload file in postman
 
 ### response
 
@@ -1253,3 +1263,1011 @@ GET api/nguoi-dung/register-host
 ```
 
 > [!INFO] A guest can become a host if he or she register to this role but his or her permissions will be changed forever
+
+# 5 Location
+
+## 5.1 Get all locations
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/vi-tri/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all locations successfully!",
+    "data": [
+        {
+            "id": 1,
+            "ten_vi_tri": "Hồ Chí Minh",
+            "tinh_thanh": "TP.HCM",
+            "quoc_gia": "Việt Nam",
+            "hinh_anh": "https://img.com/hcm.jpg"
+        },
+        ...
+    ]
+}
+```
+
+## 5.2 Get all locations with pagination
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/vi-tri/
+```
+
+### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ---------------------------------------- | -------------------------------------- |
+| page | (int) page number (for pagination) | 1 |
+| pageSize | (int) number of items (images) in a page | 2 |
+| filtersStringJson | (json) filter to apply for frontend | {"ten_vi_tri": "phu"} |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get all locations with pagination successfully!",
+  "data": {
+    "page": 1,
+    "pageSize": 10,
+    "totalItem": 3,
+    "totalPage": 1,
+    "items": [
+      {
+        "id": 3,
+        "ten_vi_tri": "Phú Quốc",
+        "tinh_thanh": "Kiên Giang",
+        "quoc_gia": "Việt Nam",
+        "hinh_anh": "https://img.com/phuquoc.jpg"
+      }
+    ]
+  }
+}
+```
+
+## 5.3 Get a location
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/vi-tri/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a location | 2 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get one location successfully!",
+  "data": {
+    "id": 2,
+    "ten_vi_tri": "Đà Lạt",
+    "tinh_thanh": "Lâm Đồng",
+    "quoc_gia": "Việt Nam",
+    "hinh_anh": "https://img.com/dalat.jpg"
+  }
+}
+```
+
+## 5.4 Create a location
+
+### Role
+
+`Admin` and `Host`
+
+### endpoint
+
+```api
+POST api/vi-tri/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ten_vi_tri": "Tà Đùng - Đắc Nông",
+  "tinh_thanh": "Lâm Đồng",
+  "quoc_gia": "Viet Nam",
+  "hinh_anh": ""
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Create one location successfully!",
+  "data": {
+    "id": 5,
+    "ten_vi_tri": "Tà Đùng - Đắc Nông",
+    "tinh_thanh": "Lâm Đồng",
+    "quoc_gia": "Viet Nam",
+    "hinh_anh": ""
+  }
+}
+```
+
+## 5.5 Update a location
+
+### Role
+
+`Admin` and `Host`
+
+### endpoint
+
+```api
+PATCH api/vi-tri/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a location | 4 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ten_vi_tri": "Bai truoc - Vung tau"
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Edit one location successfully!",
+  "data": {
+    "id": 4,
+    "ten_vi_tri": "Bai truoc - Vung tau",
+    "tinh_thanh": "Lâm Đồng",
+    "quoc_gia": "Viet Nam",
+    "hinh_anh": ""
+  }
+}
+```
+
+## 5.6 Upload a location image
+
+### Role
+
+`Admin` and `Host`
+
+### endpoint
+
+```api
+POST api/vi-tri/upload-hinh-vitri/
+```
+
+### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a location | 1 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`file`
+
+> [!TIP] Use `form-data` for upload file in postman
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Upload room images successfully!",
+  "data": true
+}
+```
+
+# 6 Room image
+
+## 6.1 Get all images
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/hinh-anh-phong/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all locations successfully!",
+    "data": [
+        {
+            "id": 1,
+            "ten_vi_tri": "Hồ Chí Minh",
+            "tinh_thanh": "TP.HCM",
+            "quoc_gia": "Việt Nam",
+            "hinh_anh": "https://img.com/hcm.jpg"
+        },
+        ...
+    ]
+}
+```
+
+## 6.2 Get an image
+
+### Role
+
+`Any role`
+
+### endpoint
+
+```api
+GET api/hinh-anh-phong/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a location | 4 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get a room image successfully!",
+  "data": {
+    "id": 1,
+    "ma_phong": 1,
+    "ma_nguoi_tao": 1,
+    "url": "https://example.com/phong_1_image_1.jpg"
+  }
+}
+```
+
+## 6.3 Upload an image
+
+### Role
+
+`Admin` and `Host`
+
+### endpoint
+
+```api
+POST api/hinh-anh-phong/upload-room-imrage/:roomId
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| roomId | (int) id of a room | 3 |
+
+> [!TIP] find room id via room endpoint [get all room endpoint](#21-get-all-rooms)
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`file`
+
+> [!TIP] Use `form-data` for upload file in postman
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Upload a room image successfully!",
+  "data": {
+    "id": 7,
+    "ma_phong": 3,
+    "ma_nguoi_tao": 4,
+    "url": "public\\roomImage\\file-1760244520272-830062121.jpg"
+  }
+}
+```
+
+## 6.4 Delete an image
+
+### Role
+
+`Admin` and `Host`
+
+### endpoint
+
+```api
+DELETE api/hinh-anh-phong/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a room | 7 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Delete a room image successfully!",
+  "data": true
+}
+```
+
+## 6.5 Find all images from a roomId
+
+### Role
+
+`Any role`
+
+### endpoint
+
+```api
+GET api/hinh-anh-phong/ay-hinh-anh-phong/:maPhong
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a image | 3 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get all images of a room successfully!",
+  "data": [
+    {
+      "id": 3,
+      "ma_phong": 3,
+      "ma_nguoi_tao": 3,
+      "url": "https://example.com/phong_3_image_1.jpg"
+    }
+  ]
+}
+```
+
+# 7 Booking room
+
+## 7.1 Get all bookings
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+GET api/dat-phong/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+    "status": "success",
+    "statusCode": 200,
+    "message": "Get all bookings successfully!",
+    "data": [
+        {
+            "id": 1,
+            "ma_phong": 1,
+            "ngay_den": "2025-10-01T00:00:00.000Z",
+            "ngay_di": "2025-10-03T00:00:00.000Z",
+            "so_luong_khach": 2,
+            "ma_nguoi_dat": 1,
+            "createdAt": "2025-10-02T09:46:22.000Z",
+            "updatedAt": "2025-10-02T09:46:22.000Z"
+        },
+        ...
+    ]
+}
+```
+
+## 7.2 Get a booking
+
+### Role
+
+`Any role`
+
+### endpoint
+
+```api
+GET api/dat-phong/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a booking | 1 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get one booking successfully!",
+  "data": {
+    "id": 1,
+    "ma_phong": 1,
+    "ngay_den": "2025-10-01T00:00:00.000Z",
+    "ngay_di": "2025-10-03T00:00:00.000Z",
+    "so_luong_khach": 2,
+    "ma_nguoi_dat": 1,
+    "createdAt": "2025-10-02T09:46:22.000Z",
+    "updatedAt": "2025-10-02T09:46:22.000Z"
+  }
+}
+```
+
+## 7.3 Create a booking
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+POST api/dat-phong/
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ma_phong": 2,
+  "ngay_den": "2025-10-1",
+  "ngay_di": "2025-10-1",
+  "so_luong_khach": 1
+}
+```
+
+### response
+
+```json
+{
+  "message": "Room not available this date!!!",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
+> [!Note] The room can not be booked if it was booked before
+
+## 7.4 Update a booking
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+GET api/dat-phong/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a booking | 1 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ma_phong": 2,
+  "ngay_den": "10-01-2025",
+  "ngay_di": "10-01-2025",
+  "so_luong_khach": 2
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Update one booking successfully!",
+  "data": {
+    "id": 11,
+    "ma_phong": 2,
+    "ngay_den": "2025-10-31T17:00:00.000Z",
+    "ngay_di": "2025-10-31T17:00:00.000Z",
+    "so_luong_khach": 2,
+    "ma_nguoi_dat": 4,
+    "createdAt": "2025-10-03T07:20:01.000Z",
+    "updatedAt": "2025-10-12T05:07:53.000Z"
+  }
+}
+```
+
+> [!Note] The room can not be booked if it was booked before
+
+## 7.5 Delete a booking
+
+### Role
+
+`Admin` and `Guest`
+
+### endpoint
+
+```api
+GET api/dat-phong/:id
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| id | (int) id of a booking | 11 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Delete one booking successfully!",
+  "data": true
+}
+```
+
+## 7.6 Get all booking with userId
+
+### Role
+
+`Any role`
+
+### endpoint
+
+```api
+GET api/lay-theo-nguoi-dung/:MaNguoiDung
+```
+
+### Parameters
+
+**_Path_**
+| Parameter | Description | Example |
+| --------- | ----------- | ------- |
+| MaNguoiDung | (int) id of a user | 1 |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get all bookings from a user successfully!",
+  "data": [
+    {
+      "id": 1,
+      "ma_phong": 1,
+      "ngay_den": "2025-10-01T00:00:00.000Z",
+      "ngay_di": "2025-10-03T00:00:00.000Z",
+      "so_luong_khach": 2,
+      "ma_nguoi_dat": 1,
+      "createdAt": "2025-10-02T09:46:22.000Z",
+      "updatedAt": "2025-10-02T09:46:22.000Z"
+    },
+    {
+      "id": 3,
+      "ma_phong": 2,
+      "ngay_den": "2025-11-01T00:00:00.000Z",
+      "ngay_di": "2025-11-04T00:00:00.000Z",
+      "so_luong_khach": 4,
+      "ma_nguoi_dat": 1,
+      "createdAt": "2025-10-02T09:46:22.000Z",
+      "updatedAt": "2025-10-02T09:46:22.000Z"
+    }
+  ]
+}
+```
+
+# 8 Static notification
+
+> [!INFO] This service is used to store data of a notification triggerd by a new booking created.
+> Host of the room can retrived un-read notification of a new booking from his room.
+
+## 8.1 Get all rooms with pagination and filters
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/notification/
+```
+
+### Parameters
+
+**_Query_**
+| Parameter | Description | Example |
+| --------- | ---------------------------------------- | -------------------------------------- |
+| page | (int) page number (for pagination) | 2 |
+| pageSize | (int) number of items (images) in a page | 4 |
+| filtersStringJson | (json) filter to apply for frontend | {"": ""} |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Get notifications successfully!!!",
+  "data": {
+    "page": 1,
+    "pageSize": 10,
+    "totalItem": 1,
+    "totalPage": 1,
+    "items": [
+      {
+        "id": 13,
+        "bookingId": 27,
+        "receiverId": 5,
+        "type": "booking",
+        "title": "New booking confirmed for room 2, hostId: 5",
+        "message": null,
+        "isRead": false,
+        "createdAt": "2025-10-04T10:23:21.000Z",
+        "updatedAt": "2025-10-04T10:23:21.000Z"
+      }
+    ]
+  }
+}
+```
+
+## 8.2 Get number of un-read notification
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+GET api/notification/count
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 200,
+  "message": "Count number of unread notifications successfully!!!",
+  "data": 0
+}
+```
+
+## 8.3 Mark as read one or many un-read notification
+
+### Role
+
+`any role`
+
+### endpoint
+
+```api
+POST api/notification/mark-read
+```
+
+### Parameters
+
+`None`
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+```json
+{
+  "ids": [1]
+}
+```
+
+### response
+
+```json
+{
+  "status": "success",
+  "statusCode": 201,
+  "message": "Mark notification as read successfully!!!",
+  "data": {
+    "updated": 0
+  }
+}
+```
+
+## 8.4 delete notification
+
+### Role
+
+`Admin`
+
+### endpoint
+
+```api
+POST api/notification/:id
+```
+
+### Parameters
+
+| Parameter   | Description                | Example |
+| ----------- | -------------------------- | ------- |
+| MaNguoiDung | (int) id of a notification | 4       |
+
+### header
+
+| Header        | Type         | Description     |
+| ------------- | ------------ | --------------- |
+| Authorization | Bearer Token | use accessToken |
+
+### body
+
+`None`
+
+### response
+
+```json
+{
+  "message": "Notification not found",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```

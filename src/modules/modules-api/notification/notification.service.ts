@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  Injectable,
+} from '@nestjs/common';
 import { Notification_type, type Users } from 'generated/prisma';
 import { PrismaService } from 'src/modules/modules-system/prisma/prisma.service';
 import { QueryPaginationDto } from 'src/common/dtos/query-pagination.dto';
@@ -117,11 +121,22 @@ export class NotificationService {
   }
 
   async remove(id: number) {
+    const notificationExist = await this.prisma.notification.findUnique({
+      where: {
+        id: id,
+      },
+    });
+
+    if (!notificationExist) {
+      throw new BadRequestException('Notification not found');
+    }
+
     await this.prisma.notification.delete({
       where: {
         id: id,
       },
     });
+
     return true;
   }
 }

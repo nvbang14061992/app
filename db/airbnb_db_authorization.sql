@@ -324,7 +324,7 @@ VALUES
 (2, 36),  -- upload hình đại diện người dùng
 
 (2, 39),   -- Xem hình phòng theo mã hình ảnh phòng
-(2, 40);   -- Xem hình phòng theo ma phong
+(2, 40),   -- Xem hình phòng theo ma phong
 
 (2, 42);   -- Xem profile người dùng
 

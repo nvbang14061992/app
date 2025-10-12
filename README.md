@@ -97,7 +97,7 @@ npm run prisma
 
 ## 1.6 Test (manually)
 
-- You can use export of postman collection in [Add_export_of_Postman_collection](./tests/api-test/Bang-image-social-media.postman_collection.json) for testing api.
+- You can use export of postman collection in [Add_export_of_Postman_collection](./test/api/final_project_node51.postman_collection.json) for testing api.
 - This export including some scripts and global variables for avoiding some rework of login, get tokens
 
 ## 1.7 More functionalities

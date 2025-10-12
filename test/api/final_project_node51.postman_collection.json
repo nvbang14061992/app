@@ -1,0 +1,1838 @@
+{
+	"info": {
+		"_postman_id": "b08e430d-285a-4be3-b174-8cad21c77ffc",
+		"name": "final_project_node51",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45698909",
+		"_collection_link": "https://www.postman.com/bang-4405084/workspace/node-51/collection/45698909-b08e430d-285a-4be3-b174-8cad21c77ffc?action=share&source=collection_link&creator=45698909"
+	},
+	"item": [
+		{
+			"name": "phong",
+			"item": [
+				{
+					"name": "xem tat ca phong thue",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomUrl}}",
+							"host": [
+								"{{roomUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xem phong thue theo phan trang tim kiem",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomUrl}}/phan-trang-tim-kiem?filtersStringJson={\"ten_phong\": \"1\"}",
+							"host": [
+								"{{roomUrl}}"
+							],
+							"path": [
+								"phan-trang-tim-kiem"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "pageSize",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "filtersStringJson",
+									"value": "{\"ten_phong\": \"1\"}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xem phong thue theo ma vi tri",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomUrl}}/lay-phong-theo-vi-tri?ma_vi_tri=2",
+							"host": [
+								"{{roomUrl}}"
+							],
+							"path": [
+								"lay-phong-theo-vi-tri"
+							],
+							"query": [
+								{
+									"key": "ma_vi_tri",
+									"value": "2"
+								},
+								{
+									"key": "aaa",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "locationId",
+									"value": "200",
+									"disabled": true
+								},
+								{
+									"key": "locationId",
+									"value": "-2",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xem phong thue theo {id}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomUrl}}/:id",
+							"host": [
+								"{{roomUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cap nhat thong tin phong thue {id}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"khach\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{roomUrl}}/:id",
+							"host": [
+								"{{roomUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tao mot phong thue moi",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ten_phong\": \"Phong moi 00\",\r\n    \"chu_so_huu\": 3,\r\n    \"khach\": 5,\r\n    \"phong_ngu\": 1,\r\n    \"giuong\": 2,\r\n    \"phong_tam\": 1,\r\n    \"mo_ta\": \"phong nay rat moi\",\r\n    \"gia_tien\": 1200000,\r\n    \"may_giat\": false,\r\n    \"ban_ui\": true,\r\n    \"tivi\": true,\r\n    \"dieu_hoa\": true,\r\n    \"wifi\": true,\r\n    \"bep\": false,\r\n    \"do_xe\": true,\r\n    \"ho_boi\": true,\r\n    \"ma_vi_tri\": 3,\r\n    \"hinh_anh\": \"https://img.com/phong_pq999.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{roomUrl}}/",
+							"host": [
+								"{{roomUrl}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "authentication",
+			"item": [
+				{
+					"name": "login - guest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();\r",
+									"\r",
+									"pm.globals.set(\"accessToken\", data.data.accessToken);\r",
+									"pm.globals.set(\"refreshToken\", data.data.refreshToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"user4@gmail.com\",\r\n    \"password\": \"pass123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{authUrl}}/login",
+							"host": [
+								"{{authUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login host",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();\r",
+									"\r",
+									"pm.globals.set(\"accessToken\", data.data.accessToken);\r",
+									"pm.globals.set(\"refreshToken\", data.data.refreshToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"user5@gmail.com\",\r\n    \"password\": \"pass123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{authUrl}}/login",
+							"host": [
+								"{{authUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "signup - guest",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();\r",
+									"\r",
+									"pm.globals.set(\"accessToken\", data.data.accessToken);\r",
+									"pm.globals.set(\"refreshToken\", data.data.refreshToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"user4@gmail.com\",\r\n    \"password\": \"pass123\",\r\n    \"name\": \"user4\",\r\n    \"gender\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{authUrl}}/signup",
+							"host": [
+								"{{authUrl}}"
+							],
+							"path": [
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "signup - host",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();\r",
+									"\r",
+									"pm.globals.set(\"accessToken\", data.data.accessToken);\r",
+									"pm.globals.set(\"refreshToken\", data.data.refreshToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"user5@gmail.com\",\r\n    \"password\": \"pass123\",\r\n    \"name\": \"user 5\",\r\n    \"gender\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{authUrl}}/signup",
+							"host": [
+								"{{authUrl}}"
+							],
+							"path": [
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "refreshToken",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();\r",
+									"\r",
+									"pm.globals.set(\"accessToken\", data.data.accessToken);\r",
+									"pm.globals.set(\"refreshToken\", data.data.refreshToken);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"accessToken\": \"{{accessToken}}\",\r\n    \"refreshToken\": \"{{refreshToken}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{authUrl}}/refresh-token",
+							"host": [
+								"{{authUrl}}"
+							],
+							"path": [
+								"refresh-token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "binh-luan",
+			"item": [
+				{
+					"name": "xem tat ca binh luan",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{commentUrl}}",
+							"host": [
+								"{{commentUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xem tat ca binh luan theo ma phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{commentUrl}}/lay-binh-luan-theo-phong/:MaPhong",
+							"host": [
+								"{{commentUrl}}"
+							],
+							"path": [
+								"lay-binh-luan-theo-phong",
+								":MaPhong"
+							],
+							"variable": [
+								{
+									"key": "MaPhong",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tao mot binh luan",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"ma_phong\": 1,\r\n  \"noi_dung\": \"Phong nay that dep\",\r\n  \"sao_binh_luan\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{commentUrl}}",
+							"host": [
+								"{{commentUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "thay doi mot binh luan",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"ma_phong\": 1,\r\n  \"noi_dung\": \"Phong nay that dep qua\",\r\n  \"sao_binh_luan\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{commentUrl}}/:id",
+							"host": [
+								"{{commentUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Xoa mot binh luan",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{commentUrl}}/:id",
+							"host": [
+								"{{commentUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "nguoi dung",
+			"item": [
+				{
+					"name": "tim kiem tat ca user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{userUrl}}",
+							"host": [
+								"{{userUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim mot user voi id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{userUrl}}/:id",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get info",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{userUrl}}/get-info",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								"get-info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "khoi tao mot user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"user5@abc.com\",\r\n  \"password\": \"pass123\",\r\n  \"name\": \"Jake Morgan\",\r\n  \"phone\": \"+84911133322\",\r\n  \"birthday\": \"22Seb1986\",\r\n  \"gender\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{userUrl}}",
+							"host": [
+								"{{userUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update user profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Jake Morgan\",\r\n  \"phone\": \"+84911133322\",\r\n  \"birthday\": \"22Seb1986\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{userUrl}}/update-profile",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								"update-profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Jake Morgan\",\r\n  \"phone\": \"+8491113333\",\r\n  \"birthday\": \"22Seb1986\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{userUrl}}/:id",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete a user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{userUrl}}/:id",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim kiem user theo phan trang",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{userUrl}}/phan-trang-tim-kiem?filtersStringJson={\"ten\": \"u\"}",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								"phan-trang-tim-kiem"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "pageSize",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "filtersStringJson",
+									"value": "{\"ten\": \"u\"}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim kiem user theo ten nguoi dung",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{userUrl}}/search/:TenNguoiDung",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								"search",
+								":TenNguoiDung"
+							],
+							"variable": [
+								{
+									"key": "TenNguoiDung",
+									"value": "Jake Morgan"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload avatar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/D:/images.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{userUrl}}/upload-avatar",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								"upload-avatar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "dang ky lam host",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{userUrl}}/register-host",
+							"host": [
+								"{{userUrl}}"
+							],
+							"path": [
+								"register-host"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "vi tri",
+			"item": [
+				{
+					"name": "tim tat ca cac vi tri",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{locationUrl}}",
+							"host": [
+								"{{locationUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim tat ca cac vi tri theo phan trang tim kiem",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{locationUrl}}/phan-trang-tim-kiem?filtersStringJson={\"ten_vi_tri\": \"phu\"}",
+							"host": [
+								"{{locationUrl}}"
+							],
+							"path": [
+								"phan-trang-tim-kiem"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "pageSize",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "filtersStringJson",
+									"value": "{\"ten_vi_tri\": \"phu\"}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim vi tri theo id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{locationUrl}}/:id",
+							"host": [
+								"{{locationUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tao mot vi tri",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"ten_vi_tri\": \"Tà Đùng - Đắc Nông\",\r\n  \"tinh_thanh\": \"Lâm Đồng\",\r\n  \"quoc_gia\": \"Viet Nam\",\r\n  \"hinh_anh\": \"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{locationUrl}}",
+							"host": [
+								"{{locationUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update mot vi tri",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"ten_vi_tri\": \"Bai truoc - Vung tau\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{locationUrl}}/:id",
+							"host": [
+								"{{locationUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload hinh anh mot vi tri",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/D:/Omega-Symbol.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{locationUrl}}/upload-hinh-vitri?id=1",
+							"host": [
+								"{{locationUrl}}"
+							],
+							"path": [
+								"upload-hinh-vitri"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "hinh anh phong",
+			"item": [
+				{
+					"name": "tim tat ca hinh anh cua cac phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomImageUrl}}",
+							"host": [
+								"{{roomImageUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim mot hinh anh theo id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomImageUrl}}/:id",
+							"host": [
+								"{{roomImageUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "upload mot hinh anh theo ma phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/D:/WorkSpace/spotify_architecture.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{roomImageUrl}}/upload-room-image/:roomId",
+							"host": [
+								"{{roomImageUrl}}"
+							],
+							"path": [
+								"upload-room-image",
+								":roomId"
+							],
+							"variable": [
+								{
+									"key": "roomId",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xoa mot hinh anh phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{roomImageUrl}}/:id",
+							"host": [
+								"{{roomImageUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tim tat hinh anh theo ma phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{roomImageUrl}}/lay-hinh-anh-phong/:maPhong",
+							"host": [
+								"{{roomImageUrl}}"
+							],
+							"path": [
+								"lay-hinh-anh-phong",
+								":maPhong"
+							],
+							"variable": [
+								{
+									"key": "maPhong",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "dat-phong",
+			"item": [
+				{
+					"name": "Xem tat ca cac luot dat phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{bookingUrl}}",
+							"host": [
+								"{{bookingUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Xem tat ca luot dat phong theo id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{bookingUrl}}/:id",
+							"host": [
+								"{{bookingUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "dat phong moi",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ma_phong\": 2,\r\n    \"ngay_den\": \"2025-10-1\",\r\n    \"ngay_di\": \"2025-10-1\",\r\n    \"so_luong_khach\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{bookingUrl}}/",
+							"host": [
+								"{{bookingUrl}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "thay doi thong tin dat phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ma_phong\": 2,\r\n    \"ngay_den\": \"11-01-2025\",\r\n    \"ngay_di\": \"11-01-2025\",\r\n    \"so_luong_khach\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{bookingUrl}}/:id",
+							"host": [
+								"{{bookingUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "11"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xoa mot luot dat phong",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{bookingUrl}}/:id",
+							"host": [
+								"{{bookingUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "11"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Xem tat ca cac luot dat phong theo ma nguoi dung",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{bookingUrl}}/lay-theo-nguoi-dung/:MaNguoiDung",
+							"host": [
+								"{{bookingUrl}}"
+							],
+							"path": [
+								"lay-theo-nguoi-dung",
+								":MaNguoiDung"
+							],
+							"variable": [
+								{
+									"key": "MaNguoiDung",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Static notification",
+			"item": [
+				{
+					"name": "get notifications theo phan trang tim kiem",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notificationUrl}}/?page&pageSize",
+							"host": [
+								"{{notificationUrl}}"
+							],
+							"path": [
+								""
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "pageSize",
+									"value": null
+								},
+								{
+									"key": "filtersStringJson",
+									"value": "\"{}\"",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Count number of unread notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notificationUrl}}/count",
+							"host": [
+								"{{notificationUrl}}"
+							],
+							"path": [
+								"count"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mark as read danh sach notification",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ids\": [1]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{notificationUrl}}/mark-read",
+							"host": [
+								"{{notificationUrl}}"
+							],
+							"path": [
+								"mark-read"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "xoa notification - admin only",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{notificationUrl}}/:id",
+							"host": [
+								"{{notificationUrl}}"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Check server",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-device-id",
+						"value": "ABC",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}",
+					"host": [
+						"{{baseUrl}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "roomUrl",
+			"value": ""
+		},
+		{
+			"key": "authUrl",
+			"value": ""
+		},
+		{
+			"key": "commentUrl",
+			"value": ""
+		},
+		{
+			"key": "userUrl",
+			"value": ""
+		},
+		{
+			"key": "locationUrl",
+			"value": ""
+		},
+		{
+			"key": "roomImageUrl",
+			"value": ""
+		},
+		{
+			"key": "bookingUrl",
+			"value": ""
+		},
+		{
+			"key": "notificationUrl",
+			"value": ""
+		}
+	]
+}

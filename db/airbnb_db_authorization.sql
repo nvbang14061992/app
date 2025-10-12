@@ -358,7 +358,7 @@ VALUES
 (3, 37),   -- upload hình phòng
 (3, 39),   -- Xem hình phòng theo mã hình ảnh phòng
 (3, 40),   -- Xem hình phòng theo ma phong
-(3, 41);   -- Xóa hình ảnh phòng
+(3, 41),   -- Xóa hình ảnh phòng
 
 (3, 42);   -- Xem profile người dùng
 

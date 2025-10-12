@@ -55,6 +55,36 @@ docker run --name mysql-image-name -e MYSQL_ROOT_PASSWORD=YourDataBasePassword -
 
 There is also the docker compose file and the docker file for build back-end image, you can use that for build the image and running back-end and database as one time starting docker.
 
+### 1.4.1 Run compose command
+
+```bash
+docker compose up -d
+```
+
+### 1.4.2 Import db
+
+You can import a db file I created in the [data base export folder](./db/db_airbnb_export.sql) into table plus with the same port as mented in [docker setup](#14-docker-setup-).
+
+### 1.4.3 Start Back-end
+
+Start the back-end again, because it will stop after docker composing finishes, due to missing database.
+
+```bash
+docker start docker_container_id
+```
+
+### 1.4.4 Check backend working
+
+- You can use docker command to check the back-end state
+
+```bash
+docker ps -a
+```
+
+and see if the container `con-be_airbnb` is running.
+
+- You can use the api link to check if the back-end is working `http://localhost:3070/api-docs`
+
 ## 1.5 BackEnd app 🚀
 
 ### 1.5.1 General set up
